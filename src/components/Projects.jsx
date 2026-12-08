@@ -116,7 +116,7 @@ export default function Projects() {
   const MockupGridCard = ({ onClick, name, category, previewImage }) => (
     <div
       className={cn(
-        'group cursor-pointer flex flex-col rounded-xl overflow-hidden shadow-sm transition-all duration-200',
+        'group cursor-pointer flex flex-col rounded-xl overflow-hidden transition-all duration-200',
         'bg-textured border border-solid border-gray-300 dark:border-white/20',
         'hover-card-border hover:shadow-md'
       )}
@@ -179,11 +179,11 @@ export default function Projects() {
         {coverImage && (
           <div className="flex-shrink-0 w-35 md:w-40">
             <div className={cn(
-              'relative p-0.5 rounded-sm shadow-md transition-all duration-200',
+              'relative p-0.5 rounded-sm transition-all duration-200',
               'bg-textured border border-solid border-gray-300 dark:border-white/20',
               'hover-card-border'
             )}>
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm bg-base-300 border border-dashed border-base-content/20 dark:border-white/20 shadow-inner">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm bg-base-300 border border-dashed border-base-content/20 dark:border-white/20">
                 <img
                   src={coverImage}
                   alt={title}

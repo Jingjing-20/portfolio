@@ -106,14 +106,14 @@ function CertificateOutlinedIcon({ className = '', size = '1em' }) {
 }
 
 const buttonClasses = cn(
-  'shadow-xl inline-flex items-center justify-center gap-2 rounded-md p-2.5 md:p-3',
+  ' inline-flex items-center justify-center gap-2 rounded-md p-2.5 md:p-3',
   'bg-textured border border-solid border-gray-300 dark:border-white/20 hover:border-double',
   'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
   'text-xs md:text-sm hover-theme-switch select-none'
 );
 
 const invertedButtonClasses = cn(
-  'shadow-xl inline-flex items-center justify-center gap-2 rounded-md p-2.5 md:p-3',
+  ' inline-flex items-center justify-center gap-2 rounded-md p-2.5 md:p-3',
   'bg-base-content text-base-100',
   'border border-solid border-base-content/20',
   'hover:bg-base-100 hover:text-base-content hover:border-base-content duration-300',
@@ -132,7 +132,7 @@ const techBadgeClasses = cn(
 
 const sectionCardClasses = cn(
   'group text-left p-3.5 md:p-4 rounded-xl bg-textured border border-solid border-gray-300 dark:border-white/20',
-  'hover:border-double shadow-xl hover-theme-switch transition-all duration-200'
+  'hover:border-double hover-theme-switch transition-all duration-200'
 );
 
 const PORTFOLIO_SECTIONS = [
@@ -320,7 +320,7 @@ export default function Home() {
                   <div
                     key={tool.name}
                     aria-label={tool.name}
-                    className="relative flex size-9 md:size-10 items-center justify-center rounded-full border border-black dark:border-white bg-base-200 dark:bg-base-300 text-base-content shadow-sm transition-all"
+                    className="relative flex size-9 md:size-10 items-center justify-center rounded-full border border-black/30 dark:border-white/30 bg-base-200 dark:bg-base-300 text-base-content hover:shadow-sm transition-all"
                   >
                     <Icon className="size-4 md:size-5 shrink-0" />
                     <AvatarGroupTooltip>

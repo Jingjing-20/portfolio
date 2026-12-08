@@ -12,7 +12,7 @@ const inputClasses = cn(
 );
 
 const actionBtnClasses = cn(
-  'shadow-xl inline-flex items-center justify-center gap-1.5 p-2 rounded-sm',
+  'inline-flex items-center justify-center gap-1.5 p-2 rounded-sm',
   'bg-textured border border-solid border-gray-300 dark:border-white/20 hover:border-double hover-theme-switch',
   'text-[10px] md:text-xs font-medium cursor-pointer text-base-content transition-all',
   'disabled:opacity-50 disabled:pointer-events-none'
@@ -202,7 +202,7 @@ export default function ContactForm() {
           </h3>
         </div>
         {/* Main Form Card Container */}
-        <div className="p-3 md:p-4 rounded-lg bg-textured border border-black/50 dark:border-white/50 shadow-xl space-y-3.5">
+        <div className="p-3 md:p-4 rounded-lg bg-textured border border-black/50 dark:border-white/50 space-y-3.5">
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {/* TAB 1: Filtered Software / Project Inquiry */}
             <TabsContent value="project" className="space-y-3.5">

@@ -77,7 +77,7 @@ const SelectPopup = React.forwardRef(function SelectPopup(
     <BaseSelect.Popup
       ref={ref}
       className={cn(
-        'bg-textured border border-black/50 dark:border-white/50 shadow-2xl rounded-md p-1',
+        'bg-textured border border-black/50 dark:border-white/50 rounded-md p-1',
         'min-w-[var(--anchor-width)] overflow-y-auto max-h-60',
         'outline-none animate-in fade-in zoom-in-95 duration-150',
         className

@@ -8,9 +8,9 @@ import { cn } from '@/lib/utils';
 const roleBadgeClasses = cn(
   'text-[10px] md:text-xs px-1.5 py-0.5 rounded',
   'border border-transparent',
-  'bg-base-content/10 text-base-content/60 font-medium grayscale cursor-default',
-  'hover:text-base-content hover:border-base-content hover:bg-base-content/20 hover:grayscale-0 hover:font-bold',
-  'transition-all duration-200'
+  'bg-base-content/7 text-base-content',
+  'hover:border-base-content/30 hover:bg-base-content/20 hover:font-bold',
+  'transition-all duration-300'
 );
 
 const dividerClasses = 'my-3 md:my-4';
@@ -72,7 +72,7 @@ export default function About() {
                 'relative overflow-hidden select-none',
                 'rounded-xl',
                 'border-2 border-gray-300 dark:border-white/20',
-                'bg-gradient-image-border shadow-xl',
+                'bg-gradient-image-border ',
                 'p-1'
               )}
             >

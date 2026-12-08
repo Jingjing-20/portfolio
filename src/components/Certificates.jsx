@@ -70,7 +70,7 @@ export default function Certificates() {
                   >
                     <TiltContent
                       className={cn(
-                        'group relative flex flex-col justify-between p-0.5 rounded-lg shadow-xl h-full select-none cursor-pointer',
+                        'group relative flex flex-col justify-between p-0.5 rounded-lg  h-full select-none cursor-pointer',
                         'bg-textured border border-solid border-gray-300 dark:border-white/20',
                         'hover-card-border'
                       )}
@@ -87,7 +87,7 @@ export default function Certificates() {
                       <div className="flex-1 flex flex-col justify-between p-2 rounded-md border border-dashed border-base-content/20 dark:border-white/20">
                         {/* Top Row: Icon (left) + Year (right) */}
                         <div className="flex justify-between items-start w-full mb-3">
-                          <div className="flex items-center justify-center size-8 md:size-9 rounded-md bg-textured border border-solid border-gray-300 dark:border-white/20 p-1 shadow-sm grayscale">
+                          <div className="flex items-center justify-center size-8 md:size-9 rounded-md bg-textured border border-solid border-gray-300 dark:border-white/20 p-1 group-hover:shadow-sm transition-shadow grayscale">
                             {CertIconComp ? (
                               <CertIconComp />
                             ) : (

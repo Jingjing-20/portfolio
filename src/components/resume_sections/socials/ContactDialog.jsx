@@ -13,7 +13,7 @@ import { Button as ButtonPrimitive } from '@/components/animate-ui/primitives/bu
 import { cn } from '@/lib/utils';
 
 const buttonClasses = cn(
-  'shadow-xl inline-flex items-center justify-center gap-2 rounded-md p-2',
+  'inline-flex items-center justify-center gap-2 rounded-md p-2',
   'bg-textured border border-gray-300 dark:border-white/20',
   'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
   'disabled:pointer-events-none disabled:opacity-50',

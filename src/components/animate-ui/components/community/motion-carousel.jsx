@@ -14,7 +14,7 @@ const transition = {
 };
 
 const carouselButtonClasses = cn(
-  'shadow-xl inline-flex items-center justify-center rounded-md p-2',
+  'inline-flex items-center justify-center rounded-md p-2',
   'bg-textured border  border-gray-300 dark:border-white/20 hover:border-double',
   'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
   'hover-theme-switch'

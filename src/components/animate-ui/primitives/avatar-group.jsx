@@ -60,7 +60,7 @@ export function AvatarGroupTooltip({
   return (
     <div
       className={cn(
-        'rounded-md bg-neutral-900 dark:bg-zinc-100 text-white dark:text-neutral-900 px-2.5 py-1 text-[11px] font-medium shadow-xl border border-neutral-700/60 dark:border-zinc-300 whitespace-nowrap select-none',
+        'rounded-md bg-neutral-900 dark:bg-zinc-100 text-white dark:text-neutral-900 px-2.5 py-1 text-[11px] font-medium border border-neutral-700/60 dark:border-zinc-300 whitespace-nowrap select-none',
         className
       )}
       {...props}
@@ -157,7 +157,7 @@ function AvatarGroupItemWrapper({ children, baseZIndex }) {
                 {explicitTooltip ? (
                   React.cloneElement(explicitTooltip, { arrowRef, context })
                 ) : (
-                  <div className="rounded-md bg-neutral-900 dark:bg-zinc-100 text-white dark:text-neutral-900 px-2.5 py-1 text-[11px] font-medium shadow-xl border border-neutral-700/60 dark:border-zinc-300 select-none">
+                  <div className="rounded-md bg-neutral-900 dark:bg-zinc-100 text-white dark:text-neutral-900 px-2.5 py-1 text-[11px] font-medium border border-neutral-700/60 dark:border-zinc-300 select-none">
                     {tooltipText}
                     <FloatingArrow
                       ref={arrowRef}

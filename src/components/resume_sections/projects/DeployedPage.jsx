@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import ScrollReveal from '@/components/ScrollReveal';
 
 const backButtonClasses = cn(
-  'shadow-xl inline-flex items-center justify-center rounded-md p-2',
+  ' inline-flex items-center justify-center rounded-md p-2',
   'bg-textured border  border-gray-300 dark:border-white/20 hover:border-double',
   'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
   'hover-theme-switch'
@@ -46,7 +46,7 @@ export function DeployedPage({ project, onBack, onClose }) {
     <ScrollReveal animation="fadeInUp" duration="0.4s">
       <section className="scroll-mt-24 max-w-2xl mx-auto space-y-4 md:space-y-6">
         {/* Header */}
-      <header className="pt-20 md:pt-10 mb-3">
+        <header className="pt-20 md:pt-10 mb-3">
           <div className="flex items-center gap-3 md:gap-4">
             <button
               type="button"
@@ -88,13 +88,13 @@ export function DeployedPage({ project, onBack, onClose }) {
           {/* Image Gallery: Carousel if >1, simple preview if exactly 1 */}
           {hasImages && (
             <div className="space-y-2">
-            <div className="mb-2">
+              <div className="mb-2">
                 <h3 className="text-[10px] md:text-xs text-base-content">
                   {hasMultipleImages ? 'Gallery :' : 'Screenshot :'}
                 </h3>
                 <p className="text-[8px] md:text-[10px] text-base-content/50">
-                  {hasMultipleImages 
-                    ? 'Visual showcase of the deployed application' 
+                  {hasMultipleImages
+                    ? 'Visual showcase of the deployed application'
                     : 'Live application interface and features'}
                 </p>
               </div>

@@ -85,7 +85,7 @@ function SocialFilledIcon({ className = '', size = '1em' }) {
 }
 
 const buttons = cn(
-  'shadow-xl inline-flex items-center justify-center rounded-sm p-1.5',
+  ' inline-flex items-center justify-center rounded-sm p-1.5',
   'bg-textured border  border-gray-300 dark:border-white/20 hover:border-double',
   'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
   'hover-theme-switch'
@@ -199,7 +199,7 @@ function ThemeToggle({ size = 'md', className = '' }) {
             onClick={() => selectTheme(value)}
             style={isActive ? { viewTransitionName: `theme-toggle-${value}` } : undefined}
             className={cn(
-              buttons,isActive && 'bg-base-content text-base-100'
+              buttons, isActive && 'bg-base-content text-base-100'
             )}
           >
             <Icon className="h-3 w-3" />
@@ -211,12 +211,11 @@ function ThemeToggle({ size = 'md', className = '' }) {
 }
 
 const emailformat = cn(
-  'px-1.5 py-0.5 rounded',
+  'text-[10px] md:text-xs px-1.5 py-0.5 rounded',
   'border border-transparent',
-  'bg-base-content/10 text-base-content/60 font-medium hover:font-bold',
-  'hover:text-base-content hover:border-base-content',
-  'font-medium grayscale cursor-default',
-  'transition-all duration-200 hover:bg-base-content/20 hover:grayscale-0'
+  'bg-base-content/7 text-base-content',
+  'hover:border-base-content/30 hover:bg-base-content/20 hover:font-bold',
+  'transition-all duration-300'
 );
 
 function LogoMark({ onNavigate }) {
@@ -392,7 +391,7 @@ export default function Navbar({ activePage = 'home', onSelectPage }) {
         </div>
       </aside>
 
-      <header className="md:hidden fixed top-0 left-0 right-0 w-full z-50 bg-theme border-b-3 border-double border-gray-300 dark:border-white/20 shadow-md">
+      <header className="md:hidden fixed top-0 left-0 right-0 w-full z-50 bg-theme border-b-3 border-double border-gray-300 dark:border-white/20">
         <div className="flex w-full items-center justify-between px-4 py-2.5">
           <LogoMark onNavigate={(e) => handleNavClick(e, 'home')} />
 
@@ -403,7 +402,7 @@ export default function Navbar({ activePage = 'home', onSelectPage }) {
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMobileMenuOpen}
               className={cn(
-                'inline-flex items-center justify-center rounded-md p-2 h-9 w-9 bg-textured shadow-xl',
+                'inline-flex items-center justify-center rounded-md p-2 h-9 w-9 bg-textured ',
                 CHROME,
                 FOCUS_RING,
                 TEXT

@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import ScrollReveal from '@/components/ScrollReveal';
 
 const backButtonClasses = cn(
-  'shadow-xl inline-flex items-center justify-center rounded-md p-2',
+  ' inline-flex items-center justify-center rounded-md p-2',
   'bg-textured border  border-gray-300 dark:border-white/20 hover:border-double',
   'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
   'hover-theme-switch'
@@ -33,7 +33,7 @@ export function MockupPage({ mockup, onBack, onClose }) {
     <ScrollReveal animation="fadeInUp" duration="0.4s">
       <section className="scroll-mt-24 max-w-2xl mx-auto space-y-4 md:space-y-6">
         {/* Header */}
-      <header className="pt-20 md:pt-10 mb-3">
+        <header className="pt-20 md:pt-10 mb-3">
           <div className="flex items-center gap-3 md:gap-4">
             <button
               type="button"
@@ -99,7 +99,7 @@ export function MockupPage({ mockup, onBack, onClose }) {
           <div className="space-y-4">
             {mockup.category && (
               <div className="space-y-1">
-              <div className="mb-2">
+                <div className="mb-2">
                   <h3 className="text-[10px] md:text-xs text-base-content">
                     Category :
                   </h3>
@@ -115,7 +115,7 @@ export function MockupPage({ mockup, onBack, onClose }) {
 
             {mockup.format && (
               <div className="space-y-1">
-              <div className="mb-2">
+                <div className="mb-2">
                   <h3 className="text-[10px] md:text-xs text-base-content">
                     Format :
                   </h3>
@@ -131,7 +131,7 @@ export function MockupPage({ mockup, onBack, onClose }) {
 
             {mockup.styling && (
               <div className="space-y-1">
-              <div className="mb-2">
+                <div className="mb-2">
                   <h3 className="text-[10px] md:text-xs text-base-content">
                     Styling :
                   </h3>

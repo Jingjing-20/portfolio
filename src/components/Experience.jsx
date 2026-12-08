@@ -29,11 +29,9 @@ function MoreDotsIcon({ className = '', size = '1em' }) {
 const techBadgeClasses = cn(
   'text-[10px] md:text-xs px-1.5 py-0.5 rounded',
   'border border-transparent',
-  'bg-base-content/10 text-base-content/60 font-medium hover:font-bold',
-  'hover:text-base-content hover:border-base-content',
-  'font-medium grayscale cursor-default',
-  'transition-all duration-200 hover:bg-base-content/20 hover:grayscale-0',
-  'whitespace-nowrap'
+  'bg-base-content/7 text-base-content',
+  'hover:border-base-content/30 hover:bg-base-content/20 hover:font-bold',
+  'transition-all duration-300'
 );
 
 const moreButtonClasses = cn(
@@ -79,7 +77,7 @@ function ExperienceItem({ experience, onOpenSkills }) {
             <div className="size-3 rounded-full border-2 border-base-content/40 bg-background" />
           </div>
         )}
-        
+
         <div>
           <h4 className="text-xs md:text-sm text-base-content font-bold">
             {roleData.role}
@@ -141,7 +139,7 @@ function ExperienceItem({ experience, onOpenSkills }) {
       <TimelineHeader>
         <TimelineSeparator className="bg-input! group-data-[orientation=vertical]/timeline:top-2 group-data-[orientation=vertical]/timeline:-left-8 group-data-[orientation=vertical]/timeline:h-[calc(100%-2.5rem)] group-data-[orientation=vertical]/timeline:translate-y-7" />
 
-        <TimelineIndicator className="size-8 overflow-hidden rounded-full border-3 border-solid border-gray-300 dark:border-white/20 group-data-[orientation=vertical]/timeline:-left-8 bg-background shadow-xl flex items-center justify-center p-0.5">
+        <TimelineIndicator className="size-8 overflow-hidden rounded-full border-3 border-solid border-gray-300 dark:border-white/20 group-data-[orientation=vertical]/timeline:-left-8 bg-background  flex items-center justify-center p-0.5">
           <Avatar className="size-full">
             <AvatarImage
               src={experience.logo}
@@ -186,7 +184,7 @@ function ExperienceItem({ experience, onOpenSkills }) {
             <div className="space-y-4 mt-3 relative">
               {/* Vertical line connecting nested roles */}
               <div className="absolute left-[5px] top-2 bottom-2 w-[2px] bg-base-content/20" />
-              
+
               {experience.roles.map((role, index) => (
                 <div key={index}>
                   {renderRole(role, true)}

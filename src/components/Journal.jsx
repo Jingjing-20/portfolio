@@ -78,7 +78,7 @@ export default function Journal() {
           <div
             key={post.id}
             className={cn(
-              'group cursor-pointer flex flex-col rounded-xl overflow-hidden shadow-sm transition-all duration-200',
+              'group cursor-pointer flex flex-col rounded-xl overflow-hidden transition-all duration-200',
               'bg-textured border border-solid border-gray-300 dark:border-white/20',
               'hover-card-border hover:shadow-md'
             )}
@@ -144,7 +144,7 @@ export default function Journal() {
             disabled={currentPage === 1}
             aria-label="Previous page"
             className={cn(
-              'shadow-xl inline-flex items-center justify-center rounded-md p-2',
+              ' inline-flex items-center justify-center rounded-md p-2',
               'bg-textured border border-gray-300 dark:border-white/20 hover:border-double',
               'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
               'hover-theme-switch disabled:opacity-25 disabled:pointer-events-none cursor-pointer'
@@ -163,7 +163,7 @@ export default function Journal() {
             disabled={currentPage === totalPages}
             aria-label="Next page"
             className={cn(
-              'shadow-xl inline-flex items-center justify-center rounded-md p-2',
+              ' inline-flex items-center justify-center rounded-md p-2',
               'bg-textured border border-gray-300 dark:border-white/20 hover:border-double',
               'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
               'hover-theme-switch disabled:opacity-25 disabled:pointer-events-none cursor-pointer'
