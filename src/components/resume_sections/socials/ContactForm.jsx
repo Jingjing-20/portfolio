@@ -21,10 +21,9 @@ const actionBtnClasses = cn(
 const emailformat = cn(
   'text-[10px] md:text-xs px-1.5 py-0.5 rounded',
   'border border-transparent',
-  'bg-base-content/10 text-base-content/60 font-medium hover:font-bold',
-  'hover:text-base-content hover:border-base-content',
-  'font-medium grayscale cursor-default',
-  'transition-all duration-200 hover:bg-base-content/20 hover:grayscale-0'
+  'bg-base-content/7 text-base-content',
+  'hover:border-base-content/30 hover:bg-base-content/20 hover:font-bold',
+  'transition-all duration-300'
 );
 
 const SYSTEM_CATEGORIES = [
@@ -202,7 +201,7 @@ export default function ContactForm() {
           </h3>
         </div>
         {/* Main Form Card Container */}
-        <div className="p-3 md:p-4 rounded-lg bg-textured border border-black/50 dark:border-white/50 space-y-3.5">
+        <div className="p-3 md:p-4 rounded-lg bg-textured border border-black/20 dark:border-white/20 space-y-3.5">
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {/* TAB 1: Filtered Software / Project Inquiry */}
             <TabsContent value="project" className="space-y-3.5">

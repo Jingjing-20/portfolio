@@ -118,7 +118,7 @@ const invertedButtonClasses = cn(
   'border border-solid border-base-content/20',
   'hover:bg-base-100 hover:text-base-content hover:border-base-content duration-300',
   'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-  'text-xs md:text-sm transition-all duration-200 hover-theme-switch select-none'
+  'text-xs md:text-sm transition-all duration-300 hover-theme-switch select-none'
 );
 
 const techBadgeClasses = cn(
@@ -257,51 +257,6 @@ export default function Home() {
             </button>
           </motion.div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="space-y-3"
-        >
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-[10px] md:text-xs font-semibold uppercase tracking-wider text-base-content/60">
-              Portfolio Overview
-            </h2>
-            <span className="text-[8px] md:text-[10px] text-base-content/40">
-              Select any section to explore
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
-            {PORTFOLIO_SECTIONS.map((sec) => {
-              const Icon = sec.icon;
-              return (
-                <div
-                  key={sec.id}
-                  onClick={() => handleNavigate(sec.id)}
-                  className={sectionCardClasses}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => e.key === 'Enter' && handleNavigate(sec.id)}
-                >
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="text-xs md:text-sm font-semibold text-base-content group-hover:underline underline-offset-2">
-                      {sec.title}
-                    </h3>
-                    <ArrowTopRightIcon size={16} className="shrink-0 text-base-content/40 group-hover:text-base-content transition-colors" />
-                  </div>
-
-                  <hr className="my-2" />
-
-                  <p className="text-[10px] md:text-xs text-base-content/60 leading-relaxed">
-                    {sec.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
