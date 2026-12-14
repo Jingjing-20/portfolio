@@ -96,7 +96,7 @@ export default function About() {
               Based in Negros Occidental, Philippines
             </p>
             <p className="text-[10px] md:text-xs text-base-content">
-              2 years of project-based experience in software and web development, including systems for government offices and a state university. Brings customer/technical support experience and a solid foundation in computer networking through academic coursework and hands-on projects.
+              2+ years of project-based experience in software and web development, including systems for government offices and a state university. Brings customer/technical support experience and a solid foundation in computer networking through academic coursework and hands-on projects.
             </p>
           </div>
         </div>

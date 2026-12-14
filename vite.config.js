@@ -18,8 +18,17 @@ export default defineConfig({
       "@animate-ui/react/primitives/base-ui/tabs": fileURLToPath(
         new URL("./src/components/animate-ui/primitives/base-ui/tabs.jsx", import.meta.url)
       ),
-      "@animate-ui/react/primitives/effects/click": fileURLToPath(
-        new URL("./src/components/animate-ui/primitives/effects/click.jsx", import.meta.url)
+      "@animate-ui/react/primitives/buttons/ripple": fileURLToPath(
+        new URL("./src/components/animate-ui/primitives/buttons/ripple.jsx", import.meta.url)
+      ),
+      "@animate-ui/react/primitives/texts/swapping": fileURLToPath(
+        new URL("./src/components/animate-ui/primitives/texts/swapping.jsx", import.meta.url)
+      ),
+      "@animate-ui/react/primitives/texts/shimmering": fileURLToPath(
+        new URL("./src/components/animate-ui/primitives/texts/shimmering.jsx", import.meta.url)
+      ),
+      "@animate-ui/react/primitives/effects/theme-toggler": fileURLToPath(
+        new URL("./src/components/animate-ui/primitives/effects/theme-toggler.jsx", import.meta.url)
       ),
     },
   },

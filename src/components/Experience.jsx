@@ -16,6 +16,7 @@ import {
   AvatarImage,
 } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
+import { RippleButton } from '@/components/ui/ripple-button';
 
 function MoreDotsIcon({ className = '', size = '1em' }) {
   return (
@@ -32,17 +33,6 @@ const techBadgeClasses = cn(
   'bg-base-content/7 text-base-content',
   'hover:border-base-content/30 hover:bg-base-content/20 hover:font-bold',
   'transition-all duration-300'
-);
-
-const moreButtonClasses = cn(
-  'inline-flex items-center justify-center',
-  'text-[7px] md:text-[8px] px-1.5 py-0.5 rounded',
-  'border border-transparent',
-  'bg-base-content/10 text-base-content/60',
-  'hover:text-base-content hover:border-base-content hover:bg-base-content/20',
-  'cursor-pointer',
-  'transition-all duration-200',
-  'shrink-0'
 );
 
 function ExperienceItem({ experience, onOpenSkills }) {
@@ -115,14 +105,16 @@ function ExperienceItem({ experience, onOpenSkills }) {
                 </span>
               ))}
               {hasMoreSkills && (
-                <button
+                <RippleButton
                   type="button"
-                  className={moreButtonClasses}
+                  variant="badge"
+                  size="badge"
+                  className="text-[7px] md:text-[8px] text-base-content/60 hover:text-base-content shrink-0"
                   onClick={() => onOpenSkills({ ...experience, ...roleData })}
                   aria-label={`View all skills for ${roleData.role}`}
                 >
                   <MoreDotsIcon size="14" />
-                </button>
+                </RippleButton>
               )}
             </div>
           </div>

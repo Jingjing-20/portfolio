@@ -4,14 +4,13 @@ import { Menu, Moon, Sun, Monitor, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 import { cn } from '@/lib/utils';
-import { GmailIcon } from '@/components/resume_sections/socials/contact_data';
 import { CopyButton } from '@/components/animate-ui/components/buttons/copy';
+import { RippleButton } from '@/components/ui/ripple-button';
 import LiveStats from './LiveStats';
 
 import logoImg from '@/components/resume_sections/about/android-chrome-512x512.png';
 
 const TEXT = 'text-base-content';
-const CHROME = 'border border-solid border-gray-300 dark:border-white/20';
 const FOCUS_RING = 'outline-none focus-visible:ring-2 focus-visible:ring-ring/50';
 
 function HomeOutlinedIcon({ className = '', size = '1em' }) {
@@ -83,13 +82,6 @@ function SocialOutlinedIcon({ className = '', size = '1em' }) {
 function SocialFilledIcon({ className = '', size = '1em' }) {
   return <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 512 512" className={className} aria-hidden="true"><path fill="currentColor" d="M384 336a63.78 63.78 0 0 0-46.12 19.7l-148-83.27a63.85 63.85 0 0 0 0-32.86l148-83.27a63.8 63.8 0 1 0-15.73-27.87l-148 83.27a64 64 0 1 0 0 88.6l148 83.27A64 64 0 1 0 384 336" /></svg>;
 }
-
-const buttons = cn(
-  ' inline-flex items-center justify-center rounded-sm p-1.5',
-  'bg-textured border  border-gray-300 dark:border-white/20 hover:border-double',
-  'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-  'hover-theme-switch'
-);
 
 const NAV_GROUPS = [
   // Home
@@ -189,21 +181,20 @@ function ThemeToggle({ size = 'md', className = '' }) {
         const isActive = active === value;
 
         return (
-          <button
+          <RippleButton
             key={value}
             type="button"
             role="radio"
             aria-checked={isActive}
             aria-label={label}
             title={label}
+            variant={isActive ? 'default' : 'outline'}
+            size="icon-sm"
             onClick={() => selectTheme(value)}
             style={isActive ? { viewTransitionName: `theme-toggle-${value}` } : undefined}
-            className={cn(
-              buttons, isActive && 'bg-base-content text-base-100'
-            )}
           >
             <Icon className="h-3 w-3" />
-          </button>
+          </RippleButton>
         );
       })}
     </div>
@@ -383,7 +374,7 @@ export default function Navbar({ activePage = 'home', onSelectPage }) {
                 content="jingjing052704@gmail.com"
                 variant="outline"
                 size="xs"
-                className={buttons}
+                className="shrink-0 bg-textured border-gray-300 dark:border-white/20 size-7"
                 aria-label="Copy email address"
               />
             </div>
@@ -396,24 +387,21 @@ export default function Navbar({ activePage = 'home', onSelectPage }) {
           <LogoMark onNavigate={(e) => handleNavClick(e, 'home')} />
 
           <div className="flex items-center gap-2">
-            <button
+            <RippleButton
               type="button"
+              variant="outline"
+              size="icon"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMobileMenuOpen}
-              className={cn(
-                'inline-flex items-center justify-center rounded-md p-2 h-9 w-9 bg-textured ',
-                CHROME,
-                FOCUS_RING,
-                TEXT
-              )}
+              className="h-9 w-9"
             >
               {isMobileMenuOpen ? (
                 <X className="h-5 w-5" />
               ) : (
                 <Menu className="h-5 w-5" />
               )}
-            </button>
+            </RippleButton>
           </div>
         </div>
       </header>
@@ -467,7 +455,7 @@ export default function Navbar({ activePage = 'home', onSelectPage }) {
                     content="jingjing052704@gmail.com"
                     variant="outline"
                     size="xs"
-                    className="shrink-0 hover-theme-switch size-7"
+                    className="shrink-0 bg-textured border-gray-300 dark:border-white/20 size-7"
                     aria-label="Copy email address"
                   />
                 </div>

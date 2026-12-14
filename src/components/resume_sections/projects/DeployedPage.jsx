@@ -1,15 +1,9 @@
 import { ArrowLeft } from 'lucide-react';
 import { SquareArrowOutUpRight } from '@/components/animate-ui/icons/square-arrow-out-up-right';
 import { MotionCarousel } from '@/components/animate-ui/components/community/motion-carousel';
+import { RippleButton } from '@/components/ui/ripple-button';
 import { cn } from '@/lib/utils';
 import ScrollReveal from '@/components/ScrollReveal';
-
-const backButtonClasses = cn(
-  ' inline-flex items-center justify-center rounded-md p-2',
-  'bg-textured border  border-gray-300 dark:border-white/20 hover:border-double',
-  'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-  'hover-theme-switch'
-);
 
 const techBadgeClasses = cn(
   'text-[10px] md:text-xs px-1.5 py-0.5 rounded',
@@ -48,14 +42,15 @@ export function DeployedPage({ project, onBack, onClose }) {
         {/* Header */}
         <header className="pt-20 md:pt-10 mb-3">
           <div className="flex items-center gap-3 md:gap-4">
-            <button
+            <RippleButton
               type="button"
+              variant="outline"
+              size="icon"
               onClick={handleBack}
-              className={backButtonClasses}
               aria-label="Back to projects"
             >
               <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
-            </button>
+            </RippleButton>
 
             <div className="flex-1 min-w-0">
               <p className="text-base-content text-md md:text-lg lg:text-xl font-bold">
@@ -69,14 +64,15 @@ export function DeployedPage({ project, onBack, onClose }) {
             </div>
 
             {hasLivePreview && (
-              <button
+              <RippleButton
                 type="button"
+                variant="outline"
+                size="icon"
                 onClick={handleOpenLive}
-                className={backButtonClasses}
                 aria-label="View live site"
               >
                 <SquareArrowOutUpRight size={14} className="h-3 w-3 md:h-4 md:w-4" />
-              </button>
+              </RippleButton>
             )}
           </div>
         </header>

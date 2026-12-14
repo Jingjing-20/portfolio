@@ -73,6 +73,52 @@
   z-index: 9999;
 }
 
+/* ThemeToggler 700ms clip-path wipe */
+html[data-theme-wipe]::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+html[data-theme-wipe="ltr"]::view-transition-new(root) {
+  animation: 0.7s ease-in-out both themeWipeLtr;
+  z-index: 2;
+}
+
+html[data-theme-wipe="rtl"]::view-transition-new(root) {
+  animation: 0.7s ease-in-out both themeWipeRtl;
+  z-index: 2;
+}
+
+html[data-theme-wipe="ttb"]::view-transition-new(root) {
+  animation: 0.7s ease-in-out both themeWipeTtb;
+  z-index: 2;
+}
+
+html[data-theme-wipe="btt"]::view-transition-new(root) {
+  animation: 0.7s ease-in-out both themeWipeBtt;
+  z-index: 2;
+}
+
+@keyframes themeWipeLtr {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes themeWipeRtl {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes themeWipeTtb {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes themeWipeBtt {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
 @keyframes slideInLeft {
   from {
     clip-path: inset(0 100% 0 0);

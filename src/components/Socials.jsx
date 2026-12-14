@@ -2,15 +2,7 @@ import { useState } from 'react';
 import { CONTACT_LINKS } from '@/components/resume_sections/socials/contact_data';
 import ContactDialog from '@/components/resume_sections/socials/ContactDialog';
 import ContactForm from '@/components/resume_sections/socials/ContactForm';
-import { cn } from '@/lib/utils';
-
-const socialBadgeClasses = cn(
-  'text-[10px] md:text-xs px-1.5 py-0.5 rounded',
-  'border border-transparent',
-  'bg-base-content/7 text-base-content',
-  'hover:border-base-content/30 hover:bg-base-content/20 hover:font-bold',
-  'transition-all duration-300'
-);
+import { RippleButton } from '@/components/ui/ripple-button';
 
 const SOCIAL_ITEMS = ['github', 'linkedin', 'instagram', 'facebook', 'threads', 'twitter'];
 
@@ -51,17 +43,17 @@ export default function Socials() {
 
           <div className="flex flex-wrap items-center gap-2">
             {contacts.map((contact) => (
-              <button
+              <RippleButton
                 key={contact.id}
                 type="button"
-                className={socialBadgeClasses}
+                variant="badge"
+                size="badge"
+                className="hover:font-bold"
                 onClick={() => setSelectedContact(contact)}
                 aria-label={contact.label}
               >
-                <span className="">
-                  {contact.label}
-                </span>
-              </button>
+                <span>{contact.label}</span>
+              </RippleButton>
             ))}
           </div>
         </div>

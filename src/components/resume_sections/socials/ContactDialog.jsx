@@ -7,19 +7,7 @@ import {
   DialogTitle,
 } from '@/components/animate-ui/components/headless/dialog';
 import { SquareArrowOutUpRight } from '@/components/animate-ui/icons/square-arrow-out-up-right';
-import { Download } from '@/components/animate-ui/icons/download';
-import { CopyButton, buttonVariants } from '@/components/animate-ui/components/buttons/copy';
-import { Button as ButtonPrimitive } from '@/components/animate-ui/primitives/buttons/button';
-import { cn } from '@/lib/utils';
-
-const buttonClasses = cn(
-  'inline-flex items-center justify-center gap-2 rounded-md p-2',
-  'bg-textured border border-gray-300 dark:border-white/20',
-  'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-  'disabled:pointer-events-none disabled:opacity-50',
-  '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-  'text-sm font-medium hover-theme-switch'
-);
+import { RippleButton } from '@/components/ui/ripple-button';
 
 export function ContactDialog({ contact, open, onClose }) {
   if (!contact) return null;
@@ -69,15 +57,16 @@ export function ContactDialog({ contact, open, onClose }) {
             className="flex-1 rounded-md border border-gray-300 dark:border-white/20 bg-theme p-2 text-xs md:text-sm text-base-content outline-none dark:border-white/40"
           />
           <div className="flex items-center gap-1.5 shrink-0">
-            <button
+            <RippleButton
               type="button"
-              className={buttonClasses}
+              variant="outline"
+              size="icon"
               onClick={handleOpenLink}
               aria-label={`Open ${contact.label}`}
               title={`Open ${contact.label}`}
             >
               <SquareArrowOutUpRight size={16} />
-            </button>
+            </RippleButton>
           </div>
         </div>
       </DialogPanel>

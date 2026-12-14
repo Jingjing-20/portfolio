@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { RippleButton } from '@/components/ui/ripple-button';
 import { JOURNAL_POSTS } from '@/components/resume_sections/journal/journal_data';
 import { JournalPostPage } from '@/components/resume_sections/journal/JournalPostPage';
 
@@ -138,39 +139,33 @@ export default function Journal() {
       {/* Pagination Controls */}
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-4 pt-6 pb-2 select-none">
-          <button
+          <RippleButton
             type="button"
+            variant="outline"
+            size="icon"
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
             aria-label="Previous page"
-            className={cn(
-              ' inline-flex items-center justify-center rounded-md p-2',
-              'bg-textured border border-gray-300 dark:border-white/20 hover:border-double',
-              'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-              'hover-theme-switch disabled:opacity-25 disabled:pointer-events-none cursor-pointer'
-            )}
+            className="disabled:opacity-25"
           >
             <ArrowLeft className="h-3.5 w-3.5 text-base-content" />
-          </button>
+          </RippleButton>
 
           <span className="text-[10px] md:text-xs font-mono text-base-content/60">
             Page {currentPage} of {totalPages}
           </span>
 
-          <button
+          <RippleButton
             type="button"
+            variant="outline"
+            size="icon"
             onClick={() => handlePageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
             aria-label="Next page"
-            className={cn(
-              ' inline-flex items-center justify-center rounded-md p-2',
-              'bg-textured border border-gray-300 dark:border-white/20 hover:border-double',
-              'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-              'hover-theme-switch disabled:opacity-25 disabled:pointer-events-none cursor-pointer'
-            )}
+            className="disabled:opacity-25"
           >
             <ArrowRight className="h-3.5 w-3.5 text-base-content" />
-          </button>
+          </RippleButton>
         </div>
       )}
     </section>

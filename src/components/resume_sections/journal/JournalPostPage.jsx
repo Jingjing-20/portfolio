@@ -1,13 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { RippleButton } from '@/components/ui/ripple-button';
 import ScrollReveal from '@/components/ScrollReveal';
-
-const backButtonClasses = cn(
-  ' inline-flex items-center justify-center rounded-md p-2',
-  'bg-textured border border-gray-300 dark:border-white/20 hover:border-double',
-  'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-  'hover-theme-switch'
-);
 
 export function JournalPostPage({ post, onBack }) {
   if (!post) return null;
@@ -21,14 +14,15 @@ export function JournalPostPage({ post, onBack }) {
           <div className="flex items-center gap-3 md:gap-4">
 
             {/* Back Button */}
-            <button
+            <RippleButton
               type="button"
+              variant="outline"
+              size="icon"
               onClick={onBack}
-              className={backButtonClasses}
               aria-label="Back to journal"
             >
               <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
-            </button>
+            </RippleButton>
 
             {/* Title & Metadata */}
             <div className="flex-1 min-w-0">

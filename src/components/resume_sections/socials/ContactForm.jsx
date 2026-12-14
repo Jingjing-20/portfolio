@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Send, Check, AlertCircle, RotateCcw, Loader2, Sparkles, MessageSquare } from 'lucide-react';
 import { Select } from '@animate-ui/react/primitives/base-ui/select';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { RippleButton } from '@/components/ui/ripple-button';
 import { cn } from '@/lib/utils';
 
 const inputClasses = cn(
@@ -9,13 +10,6 @@ const inputClasses = cn(
   'border border-solid border-gray-300 dark:border-white/20',
   'focus:border-primary focus:outline-none focus-visible:ring-1 focus-visible:ring-primary',
   'placeholder:text-base-content/40'
-);
-
-const actionBtnClasses = cn(
-  'inline-flex items-center justify-center gap-1.5 p-2 rounded-sm',
-  'bg-textured border border-solid border-gray-300 dark:border-white/20 hover:border-double hover-theme-switch',
-  'text-[10px] md:text-xs font-medium cursor-pointer text-base-content transition-all',
-  'disabled:opacity-50 disabled:pointer-events-none'
 );
 
 const emailformat = cn(
@@ -265,30 +259,34 @@ export default function ContactForm() {
 
                     {/* Currency Selector (PHP / USD) */}
                     <div className="inline-flex rounded p-0.5 border border-gray-300 dark:border-white/20 bg-base-content/5">
-                      <button
+                      <RippleButton
                         type="button"
+                        variant={currency === 'PHP' ? 'default' : 'ghost'}
+                        size="xs"
                         onClick={() => handleCurrencyChange('PHP')}
                         className={cn(
-                          'px-2 py-0.5 text-[8px] md:text-[9px] rounded transition-all cursor-pointer font-medium',
+                          'border-0',
                           currency === 'PHP'
-                            ? 'bg-base-content text-base-100 font-bold'
-                            : 'text-base-content/60 hover:text-base-content'
+                            ? 'font-bold'
+                            : 'text-base-content/60 hover:text-base-content hover:bg-transparent'
                         )}
                       >
                         ₱ PHP
-                      </button>
-                      <button
+                      </RippleButton>
+                      <RippleButton
                         type="button"
+                        variant={currency === 'USD' ? 'default' : 'ghost'}
+                        size="xs"
                         onClick={() => handleCurrencyChange('USD')}
                         className={cn(
-                          'px-2 py-0.5 text-[8px] md:text-[9px] rounded transition-all cursor-pointer font-medium',
+                          'border-0',
                           currency === 'USD'
-                            ? 'bg-base-content text-base-100 font-bold'
-                            : 'text-base-content/60 hover:text-base-content'
+                            ? 'font-bold'
+                            : 'text-base-content/60 hover:text-base-content hover:bg-transparent'
                         )}
                       >
                         $ USD
-                      </button>
+                      </RippleButton>
                     </div>
                   </div>
 
@@ -403,10 +401,11 @@ export default function ContactForm() {
 
             {/* Actions */}
             <div className="flex flex-wrap items-center gap-2">
-              <button
+              <RippleButton
                 type="submit"
+                variant="outline"
+                size="sm"
                 disabled={status === 'submitting'}
-                className={actionBtnClasses}
               >
                 {status === 'submitting' ? (
                   <>
@@ -421,7 +420,7 @@ export default function ContactForm() {
                     </span>
                   </>
                 )}
-              </button>
+              </RippleButton>
 
               {(formData.name ||
                 formData.email ||
@@ -431,16 +430,18 @@ export default function ContactForm() {
                 selectedCategory !== SYSTEM_CATEGORIES[0] ||
                 currency !== 'PHP' ||
                 selectedPriceRange !== PRICE_RANGES.PHP[1]) && (
-                  <button
+                  <RippleButton
                     type="button"
+                    variant="outline"
+                    size="sm"
                     onClick={handleReset}
                     disabled={status === 'submitting'}
-                    className={cn(actionBtnClasses, 'text-base-content/60')}
+                    className="text-base-content/60"
                     title="Reset form"
                   >
                     <RotateCcw className="h-3 w-3" />
                     <span>Reset</span>
-                  </button>
+                  </RippleButton>
                 )}
             </div>
           </form>

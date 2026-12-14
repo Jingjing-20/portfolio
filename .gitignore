@@ -28,6 +28,9 @@ dist-ssr
 # Resume templates (personal job application documents)
 resume-templates/
 
+# Component documentation markdown references
+src/components/md/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

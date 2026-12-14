@@ -4,6 +4,7 @@ import * as React from 'react';
 import { motion } from 'motion/react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
+import { RippleButton } from '@/components/ui/ripple-button';
 import { cn } from '@/lib/utils';
 
 const transition = {
@@ -12,13 +13,6 @@ const transition = {
   damping: 24,
   mass: 1,
 };
-
-const carouselButtonClasses = cn(
-  'inline-flex items-center justify-center rounded-md p-2',
-  'bg-textured border  border-gray-300 dark:border-white/20 hover:border-double',
-  'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
-  'hover-theme-switch'
-);
 
 const useEmblaControls = (emblaApi) => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
@@ -159,15 +153,16 @@ function MotionCarousel(props) {
       </div>
 
       <div className="flex justify-between items-center px-1">
-        <button
+        <RippleButton
           type="button"
+          variant="outline"
+          size="icon"
           onClick={onPrev}
           disabled={prevDisabled}
-          className={carouselButtonClasses}
           aria-label="Previous slide"
         >
           <ChevronLeft className="h-3 w-3 md:h-4 md:w-4"/>
-        </button>
+        </RippleButton>
 
         {/* Single-row, non-wrapping dot track with windowing to hide excess dots */}
         <div className="flex flex-nowrap justify-center items-center gap-1.5 max-w-[70%] overflow-hidden py-1">
@@ -185,15 +180,16 @@ function MotionCarousel(props) {
           })}
         </div>
 
-        <button
+        <RippleButton
           type="button"
+          variant="outline"
+          size="icon"
           onClick={onNext}
           disabled={nextDisabled}
-          className={carouselButtonClasses}
           aria-label="Next slide"
         >
           <ChevronRight className="h-3 w-3 md:h-4 md:w-4"/>
-        </button>
+        </RippleButton>
       </div>
     </div>
   );
