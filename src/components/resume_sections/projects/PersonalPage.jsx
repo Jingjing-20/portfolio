@@ -8,10 +8,9 @@ import ScrollReveal from '@/components/ScrollReveal';
 const techBadgeClasses = cn(
   'text-[10px] md:text-xs px-1.5 py-0.5 rounded',
   'border border-transparent',
-  'bg-base-content/10 text-base-content/60 font-medium hover:font-bold',
-  'hover:text-base-content hover:border-base-content',
-  'font-medium grayscale cursor-default',
-  'transition-all duration-200 hover:bg-base-content/20 hover:grayscale-0'
+  'bg-base-content/7 text-base-content',
+  'hover:border-base-content/30 hover:bg-base-content/20 hover:font-bold',
+  'transition-all duration-300'
 );
 
 export function PersonalPage({ personal, onBack, onClose }) {
@@ -40,7 +39,7 @@ export function PersonalPage({ personal, onBack, onClose }) {
       <section className="scroll-mt-24 max-w-2xl mx-auto space-y-4 md:space-y-6">
 
         {/* Header */}
-        <header className="pt-20 md:pt-10 mb-3">
+        <header className="pt-20 mb-3">
           <div className="flex items-center gap-3 md:gap-4">
 
             {/* Back Button */}

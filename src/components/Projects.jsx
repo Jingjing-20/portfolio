@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { RippleButton } from '@/components/ui/ripple-button';
 import { DeployedPage } from '@/components/resume_sections/projects/DeployedPage';
 import { MockupPage } from '@/components/resume_sections/projects/MockupPage';
 import { PersonalPage } from '@/components/resume_sections/projects/PersonalPage';
@@ -219,18 +220,10 @@ export default function Projects() {
   );
 
   return (
-    <section id="projects" className="scroll-mt-24 max-w-2xl mx-auto">
+    <section id="projects" className="scroll-mt-24">
       {/* Header */}
-      <header className="pt-20 md:pt-10 mb-3">
-        <p className="text-base-content text-md md:text-lg lg:text-xl font-bold">
-          Projects
-        </p>
-        <p className="text-[10px] md:text-xs text-base-content/50">
-          Web applications and personal projects
-        </p>
+      <header className="pt-15 mb-6">
       </header>
-
-      <hr className="mb-3 md:mb-6 mt-3 border-base-content" />
 
       <div className="space-y-6 md:space-y-8">
         {PROJECT_CATEGORIES.map(({ category, items }) => {

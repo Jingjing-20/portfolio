@@ -54,7 +54,7 @@ function App() {
     const targetPage = page === 'contact' ? 'socials' : page;
     setActivePage(targetPage);
     window.location.hash = targetPage;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('app-scroll-container')?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const isDark = mounted && resolvedTheme === 'dark';
@@ -73,7 +73,14 @@ function App() {
         </div>
 
         {/* Main content layer */}
-        <div className="relative z-10 min-h-screen">
+        <div
+          id="app-scroll-container"
+          className="relative z-10 h-dvh overflow-y-auto"
+          style={{
+            maskImage: 'linear-gradient(to bottom, transparent 0px, transparent 70px, black 59px, black 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, transparent 0px, transparent 65px, black 59px, black 100%)',
+          }}
+        >
           {/* Conditional Layout: Home page vs Pages with Inset Navigation Rail */}
           {activePage === 'home' ? (
             <div className="pb-8 pt-8 md:pt-12 min-h-screen flex flex-col justify-center">
@@ -85,12 +92,12 @@ function App() {
             </div>
           ) : (
             <div className="pb-12">
-              <div className="mx-auto px-4 md:px-6 max-w-4xl lg:max-w-5xl flex flex-col md:flex-row items-center md:items-stretch justify-center gap-6 min-h-[calc(100vh-3rem)]">
+              <div className="mx-auto px-2 max-w-5xl flex flex-col md:flex-row items-center md:items-stretch justify-center gap-8 min-h-[calc(100vh-3rem)]">
                 {/* Inset Left Navigation Sidebar on desktop & Header on mobile */}
                 <Navbar activePage={activePage} onSelectPage={handlePageChange} />
 
                 {/* Main Content Area */}
-                <div className="w-full max-w-2xl flex-1 min-w-0">
+                <div className="w-full flex-1 min-w-0">
                   {activePage === 'about' && (
                     <ScrollReveal animation="fadeInUp" duration="0.4s" key="about">
                       <About />

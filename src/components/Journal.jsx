@@ -60,18 +60,10 @@ export default function Journal() {
   }
 
   return (
-    <section id="journal" className="scroll-mt-24 max-w-2xl mx-auto">
+    <section id="journal" className="scroll-mt-24">
       {/* Header */}
-      <header className="pt-20 md:pt-10 mb-3">
-        <p className="text-base-content text-md md:text-lg lg:text-xl font-bold">
-          Journal
-        </p>
-        <p className="text-[10px] md:text-xs text-base-content/50">
-          Notes, reflections, and technical deep dives
-        </p>
+      <header className="pt-15 mb-6">
       </header>
-
-      <hr className="mb-3 md:mb-6 mt-3 border-base-content" />
 
       {/* Grid Layout: 1 column on mobile, 3 columns on desktop */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

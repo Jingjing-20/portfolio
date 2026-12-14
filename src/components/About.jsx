@@ -1,8 +1,5 @@
 import profileImage from '@/components/resume_sections/about/gian.webp';
-import {
-  Tilt,
-  TiltContent,
-} from '@/components/animate-ui/primitives/effects/tilt';
+import { RippleButton } from '@/components/ui/ripple-button';
 import { cn } from '@/lib/utils';
 
 const roleBadgeClasses = cn(
@@ -46,50 +43,38 @@ export default function About() {
     <section
       id="about"
       aria-label="About me"
-      className="scroll-mt-24 max-w-2xl mx-auto"
+      className="scroll-mt-24"
     >
       {/* Header */}
-      <header className="pt-20 md:pt-10 mb-3">
-        <div>
-          <p className="text-base-content text-md md:text-lg lg:text-xl font-bold">
-            About
-          </p>
-          <p className="text-[10px] md:text-xs text-base-content/50">
-            Background, education, and career goals
-          </p>
-        </div>
+      <header className="pt-15 mb-6">
       </header>
-
-      <hr className="mb-3 md:mb-6 mt-3 border-base-content" />
 
       {/* Image + Name + Description */}
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3 md:gap-6 w-full">
-        {/* Image - Tilt Card */}
+        {/* Image - Card */}
         <div className="shrink-0">
-          <Tilt maxTilt={22} perspective={800}>
-            <TiltContent
-              className={cn(
-                'relative overflow-hidden select-none',
-                'rounded-xl',
-                'border-2 border-gray-300 dark:border-white/20',
-                'bg-gradient-image-border ',
-                'p-1'
-              )}
-            >
+          <div
+            className={cn(
+              'relative p-0.5 rounded-lg select-none',
+              'bg-textured border border-solid border-gray-300 dark:border-white/20',
+              'hover-card-border'
+            )}
+          >
+            <div className="p-1 rounded-md border border-dashed border-base-content/20 dark:border-white/20">
               <img
                 src={profileImage}
                 alt="Gian Carlo N. Ulep"
-                className="rounded-lg w-32 h-32 md:w-40 md:h-40 object-cover object-top pointer-events-none flex-1 flex flex-col justify-between rounded-md border border-dashed border-base-content/20 dark:border-white/20"
+                className="rounded-md w-30 h-30 md:w-35 md:h-35 object-cover object-top pointer-events-none"
               />
-            </TiltContent>
-          </Tilt>
+            </div>
+          </div>
         </div>
 
         {/* Right Side: Name + Bio */}
         <div className="flex-1 w-full space-y-3 md:space-y-4">
           {/* Name */}
           <div className="w-full text-center sm:text-left space-y-2">
-            <h3 className="font-extrabold text-base-content text-2xl md:text-4xl">
+            <h3 className="font-extrabold text-base-content text-2xl md:text-5xl">
               Gian Carlo N. Ulep
             </h3>
             <p className="text-[10px] md:text-xs text-base-content/60">

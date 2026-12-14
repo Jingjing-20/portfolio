@@ -1,5 +1,6 @@
 import { TECH_STACK } from '@/components/resume_sections/stack/stack_data';
 import { cn } from '@/lib/utils';
+import { RippleButton } from '@/components/ui/ripple-button';
 
 const techBadgeClasses = cn(
   'text-[10px] md:text-xs px-1.5 py-0.5 rounded',
@@ -33,25 +34,13 @@ export default function TechStack() {
           ))}
         </div>
       </div>
-
-      <hr className="my-3 md:my-4" />
     </div>
   );
 
   return (
-    <section id="stack" className="scroll-mt-24 max-w-2xl mx-auto">
-      <header className="pt-20 md:pt-10 mb-3">
-        <div>
-          <p className="text-base-content text-md md:text-lg lg:text-xl font-bold">
-            Skills
-          </p>
-          <p className="text-[10px] md:text-xs text-base-content/50">
-            Languages, frameworks, and tools
-          </p>
-        </div>
+    <section id="stack" className="scroll-mt-24">
+      <header className="pt-15 mb-6">
       </header>
-
-      <hr className="mb-3 md:mb-6 mt-3 border-base-content" />
 
       <div className="space-y-4 md:space-y-6">
         {TECH_STACK.map(renderStackCategory)}

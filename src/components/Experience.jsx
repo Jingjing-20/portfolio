@@ -197,20 +197,9 @@ export default function Experience() {
   const [selectedExperience, setSelectedExperience] = useState(null);
 
   return (
-    <section id="experience" className="scroll-mt-24 max-w-2xl mx-auto">
-      <header className="pt-20 md:pt-10 mb-3">
-        <div>
-          <p className="text-base-content text-md md:text-lg lg:text-xl font-bold">
-            Experience
-          </p>
-
-          <p className="text-[10px] md:text-xs text-base-content/50">
-            Professional roles and responsibilities
-          </p>
-        </div>
+    <section id="experience" className="scroll-mt-24">
+      <header className="pt-15 mb-6">
       </header>
-
-      <hr className="mb-3 md:mb-6 mt-3 border-base-content" />
 
       <Timeline
         defaultValue={1}

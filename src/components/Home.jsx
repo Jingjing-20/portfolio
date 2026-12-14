@@ -69,7 +69,7 @@ function Navbar({ onNavigate }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
 
   return createPortal(
-    <header className="fixed justify-center items-center top-0 left-0 right-0 w-full z-50 bg-theme border-b-3 border-double border-gray-300 dark:border-white/20">
+    <header className="fixed top-0 left-0 right-0 w-full z-50">
       <div className="flex mx-auto w-full max-w-5xl items-center justify-between px-4 py-2.5">
         <button
           type="button"
@@ -118,6 +118,7 @@ function Navbar({ onNavigate }) {
           </ThemeToggler>
         </div>
       </div>
+      <hr className="w-full max-w-5xl mx-auto border-2 border-gray-300/40 dark:border-white/10" />
     </header>,
     document.body
   );
@@ -234,9 +235,9 @@ export default function Home() {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="w-full pt-8 pb-2 mt-auto"
         >
-          <hr className="w-full max-w-4xl mx-auto border-gray-300/40 dark:border-white/10" />
+          <hr className="w-full max-w-5xl mx-auto border-2 border-gray-300/40 dark:border-white/10" />
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 max-w-4xl mx-auto px-4 pt-4 text-[10px] md:text-xs text-base-content/50">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 max-w-5xl mx-auto px-4 pt-4 text-[10px] md:text-xs text-base-content/50">
             <p>© {new Date().getFullYear()} Gian Carlo N. Ulep</p>
             <p className="flex items-center gap-1.5">
               <Coffee className="size-3 shrink-0" aria-hidden="true" />

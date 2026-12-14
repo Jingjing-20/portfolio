@@ -13,20 +13,10 @@ export default function Socials() {
   const contacts = SOCIAL_ITEMS.map((id) => contactMap.get(id)).filter(Boolean);
 
   return (
-    <section id="socials" className="scroll-mt-24 max-w-2xl mx-auto">
+    <section id="socials" className="scroll-mt-24">
       {/* Header */}
-      <header className="pt-20 md:pt-10 mb-3">
-        <div>
-          <p className="text-base-content text-md md:text-lg lg:text-xl font-bold">
-            Contact
-          </p>
-          <p className="text-[10px] md:text-xs text-base-content/50">
-            Connect and reach out
-          </p>
-        </div>
+      <header className="pt-15 mb-6">
       </header>
-
-      <hr className="mb-3 md:mb-6 mt-3 border-base-content" />
 
       {/* Single Category Social Badges */}
       <div>

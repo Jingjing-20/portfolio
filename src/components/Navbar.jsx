@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTheme } from 'next-themes';
-import { Menu, Moon, Sun, Monitor, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 import { cn } from '@/lib/utils';
 import { CopyButton } from '@/components/animate-ui/components/buttons/copy';
+import { ThemeToggler } from '@/components/animate-ui/primitives/effects/theme-toggler';
 import { RippleButton } from '@/components/ui/ripple-button';
 import LiveStats from './LiveStats';
 
@@ -148,56 +150,33 @@ const NAV_GROUPS = [
 
 const NAV_ITEMS = NAV_GROUPS.flat();
 
-const THEME_OPTIONS = [
-  { value: 'light', label: 'Light', icon: Sun },
-  { value: 'system', label: 'System', icon: Monitor },
-  { value: 'dark', label: 'Dark', icon: Moon },
-];
-
-function ThemeToggle({ size = 'md', className = '' }) {
-  const { theme, setTheme } = useTheme();
-  const active = theme ?? 'system';
-
-  const selectTheme = (value) => {
-    if (value === active) return;
-
-    if (typeof document !== 'undefined' && document.startViewTransition) {
-      document.startViewTransition(() => setTheme(value));
-    } else {
-      setTheme(value);
-    }
-  };
+function TopThemeButton() {
+  const { theme, resolvedTheme, setTheme } = useTheme();
 
   return (
-    <div
-      role="radiogroup"
-      aria-label="Theme"
-      className={cn(
-        'inline-flex items-center gap-1',
-        className
-      )}
+    <ThemeToggler
+      theme={theme}
+      resolvedTheme={resolvedTheme}
+      setTheme={setTheme}
     >
-      {THEME_OPTIONS.map(({ value, label, icon: Icon }) => {
-        const isActive = active === value;
-
-        return (
-          <RippleButton
-            key={value}
-            type="button"
-            role="radio"
-            aria-checked={isActive}
-            aria-label={label}
-            title={label}
-            variant={isActive ? 'default' : 'outline'}
-            size="icon-sm"
-            onClick={() => selectTheme(value)}
-            style={isActive ? { viewTransitionName: `theme-toggle-${value}` } : undefined}
-          >
-            <Icon className="h-3 w-3" />
-          </RippleButton>
-        );
-      })}
-    </div>
+      {({ resolved, toggleTheme }) => (
+        <RippleButton
+          type="button"
+          variant="outline"
+          size="icon"
+          onClick={() => toggleTheme(resolved === 'dark' ? 'light' : 'dark')}
+          aria-label={resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={resolved === 'dark' ? 'Light mode' : 'Dark mode'}
+          className="h-9 w-9"
+        >
+          {resolved === 'dark' ? (
+            <Sun className="h-4 w-4" />
+          ) : (
+            <Moon className="h-4 w-4" />
+          )}
+        </RippleButton>
+      )}
+    </ThemeToggler>
   );
 }
 
@@ -245,7 +224,7 @@ function NavList({ activePage, onSelect, variant = 'desktop' }) {
   return (
     <nav
       aria-label={isMobile ? 'Mobile main navigation' : 'Main navigation'}
-      className={cn('flex flex-col gap-1 w-full', isMobile && 'pt-1')}
+      className={cn('flex flex-col gap-1 w-full space-y-3', isMobile && 'pt-1')}
     >
       {NAV_GROUPS.map((group, groupIndex) => (
         <div key={groupIndex} className="flex flex-col gap-0.5">
@@ -266,8 +245,8 @@ function NavList({ activePage, onSelect, variant = 'desktop' }) {
                   'font-medium',
                   isActive && 'font-extrabold underline underline-offset-4',
                   isMobile
-                    ? 'gap-2.5 py-2.5 px-3 rounded-md text-xs'
-                    : 'gap-2 px-1 py-1.5 text-xs'
+                    ? 'gap-2.5 py-2.5 px-3 rounded-md text-md'
+                    : 'gap-2 px-1 py-1.5 text-sm'
                 )}
               >
                 <span
@@ -299,6 +278,105 @@ function NavList({ activePage, onSelect, variant = 'desktop' }) {
   );
 }
 
+function SidebarEmail() {
+  return (
+    <div className="flex items-center justify-between">
+      <a
+        href="mailto:jingjing052704@gmail.com"
+        className="flex items-center gap-1.5 min-w-0 flex-1 px-1 text-xs font-medium text-base-content hover:underline truncate"
+      >
+        <span className={emailformat}>
+          jingjing052704@gmail.com
+        </span>
+      </a>
+
+      <CopyButton
+        content="jingjing052704@gmail.com"
+        variant="outline"
+        size="xs"
+        className="shrink-0 bg-textured border-gray-300 dark:border-white/20 size-7"
+        aria-label="Copy email address"
+      />
+    </div>
+  );
+}
+
+/*
+ * Desktop sidebar.
+ * The <aside> only reserves the column space in your layout. The visible sidebar
+ * is portaled to <body> and position: fixed, so it no longer depends on the
+ * height (or transforms) of any parent element.
+ */
+function DesktopSidebar({ activePage, onSelect }) {
+  const placeholderRef = useRef(null);
+  const [box, setBox] = useState(null);
+
+  useLayoutEffect(() => {
+    const el = placeholderRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const { left, width } = el.getBoundingClientRect();
+      setBox({ left, width });
+    };
+
+    update();
+
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    observer.observe(document.body);
+    window.addEventListener('resize', update);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  return (
+    <>
+      <aside ref={placeholderRef} className="hidden md:block">
+        {/* Invisible copy so the column keeps the same natural width */}
+        <div className="invisible h-0 overflow-hidden" aria-hidden="true">
+          <NavList activePage={activePage} onSelect={onSelect} variant="desktop" />
+          <SidebarEmail />
+        </div>
+      </aside>
+
+      {box &&
+        box.width > 0 &&
+        createPortal(
+          <aside
+            className="hidden md:flex flex-col fixed top-0 h-screen z-40"
+            style={{ left: box.left, width: box.width }}
+            aria-label="Sidebar navigation"
+          >
+            <div className="flex flex-col pt-20 h-full relative">
+              {/* Vertical divider centered against the full viewport height */}
+              <div className="absolute -right-4 top-1/2 -translate-y-1/2 h-40 w-1 bg-gray-300/40 dark:bg-white/10 rounded-full" aria-hidden="true" />
+              <NavList
+                activePage={activePage}
+                onSelect={onSelect}
+                variant="desktop"
+              />
+
+              <hr className="my-2" />
+
+              <div className="py-1">
+                <LiveStats variant="desktop" />
+              </div>
+
+              <hr className="my-2" />
+
+              <SidebarEmail />
+            </div>
+          </aside>,
+          document.body
+        )}
+    </>
+  );
+}
+
 export default function Navbar({ activePage = 'home', onSelectPage }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -324,87 +402,38 @@ export default function Navbar({ activePage = 'home', onSelectPage }) {
 
   return (
     <>
-      <aside
-        className="hidden md:flex flex-col border-r border-gray-300 dark:border-white/20 pr-3 shrink-0 self-stretch select-none"
-        aria-label="Sidebar navigation"
-      >
-        <div className="sticky top-0 flex flex-col">
-          <header className="pt-20 md:pt-10">
-            <LogoMark onNavigate={(e) => handleNavClick(e, 'home')} />
-          </header>
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <header className="fixed top-0 left-0 right-0 w-full z-50">
+            <div className="flex mx-auto w-full max-w-5xl items-center justify-between px-4 py-2.5">
+              <LogoMark onNavigate={(e) => handleNavClick(e, 'home')} />
 
-          <hr className="mb-3 md:mb-6 mt-3 border-base-content" />
+              <div className="flex items-center gap-2">
+                <TopThemeButton />
 
-          <NavList
-            activePage={activePage}
-            onSelect={handleNavClick}
-            variant="desktop"
-          />
-
-          <hr className="my-2" />
-
-          <div className="flex items-center justify-between py-1">
-            <span className={cn('text-[10px] font-medium', TEXT)}>
-              Theme
-            </span>
-
-            <ThemeToggle />
-          </div>
-
-          <hr className="my-2" />
-
-          <div className="py-1">
-            <LiveStats variant="desktop" />
-          </div>
-
-          <hr className="my-2" />
-
-          <div>
-            <div className="flex items-center justify-between">
-              <a
-                href="mailto:jingjing052704@gmail.com"
-                className="flex items-center gap-1.5 min-w-0 flex-1 px-1 text-xs font-medium text-base-content hover:underline truncate"
-              >
-                <span className={emailformat}>
-                  jingjing052704@gmail.com
-                </span>
-              </a>
-
-              <CopyButton
-                content="jingjing052704@gmail.com"
-                variant="outline"
-                size="xs"
-                className="shrink-0 bg-textured border-gray-300 dark:border-white/20 size-7"
-                aria-label="Copy email address"
-              />
+                <RippleButton
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setIsMobileMenuOpen((open) => !open)}
+                  aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+                  aria-expanded={isMobileMenuOpen}
+                  className="md:hidden h-9 w-9"
+                >
+                  {isMobileMenuOpen ? (
+                    <X className="h-5 w-5" />
+                  ) : (
+                    <Menu className="h-5 w-5" />
+                  )}
+                </RippleButton>
+              </div>
             </div>
-          </div>
-        </div>
-      </aside>
+            <hr className="w-full max-w-5xl mx-auto border-2 border-gray-300/40 dark:border-white/10" />
+          </header>,
+          document.body
+        )}
 
-      <header className="md:hidden fixed top-0 left-0 right-0 w-full z-50 bg-theme border-b-3 border-double border-gray-300 dark:border-white/20">
-        <div className="flex w-full items-center justify-between px-4 py-2.5">
-          <LogoMark onNavigate={(e) => handleNavClick(e, 'home')} />
-
-          <div className="flex items-center gap-2">
-            <RippleButton
-              type="button"
-              variant="outline"
-              size="icon"
-              onClick={() => setIsMobileMenuOpen((open) => !open)}
-              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={isMobileMenuOpen}
-              className="h-9 w-9"
-            >
-              {isMobileMenuOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
-            </RippleButton>
-          </div>
-        </div>
-      </header>
+      <DesktopSidebar activePage={activePage} onSelect={handleNavClick} />
 
       <AnimatePresence>
         {isMobileMenuOpen && (
@@ -421,16 +450,6 @@ export default function Navbar({ activePage = 'home', onSelectPage }) {
                 onSelect={handleNavClick}
                 variant="mobile"
               />
-
-              <hr className="my-2" />
-
-              <div className="flex items-center justify-between px-3">
-                <span className={cn('text-xs font-medium', TEXT)}>
-                  Theme
-                </span>
-
-                <ThemeToggle size="lg" />
-              </div>
 
               <hr className="my-2" />
 

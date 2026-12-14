@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import {
-  Tilt,
-  TiltContent,
-} from '@/components/animate-ui/primitives/effects/tilt';
+import { RippleButton } from '@/components/ui/ripple-button';
 import CertificateDialog from '@/components/resume_sections/certificates/CertificateDialog';
 import { CERTIFICATE_CATEGORIES } from '@/components/resume_sections/certificates/certificates_data';
 
@@ -27,20 +24,10 @@ export default function Certificates() {
   const [activeCert, setActiveCert] = useState(null);
 
   return (
-    <section id="certificates" className="scroll-mt-24 max-w-2xl mx-auto">
+    <section id="certificates" className="scroll-mt-24">
       {/* Header */}
-      <header className="pt-20 md:pt-10 mb-3">
-        <div>
-          <p className="text-base-content text-md md:text-lg lg:text-xl font-bold">
-            Certificates
-          </p>
-          <p className="text-[10px] md:text-xs text-base-content/50">
-            Certifications and technical training
-          </p>
-        </div>
+      <header className="pt-15 mb-6">
       </header>
-
-      <hr className="mb-3 md:mb-6 mt-3 border-base-content" />
 
       {/* Categorized Certificates */}
       <div className="space-y-6 md:space-y-8">
@@ -61,60 +48,53 @@ export default function Certificates() {
                 const CertIconComp = cert.icon;
                 const year = formatDate(cert.issuedDate);
                 return (
-                  <Tilt
+                  <div
                     key={cert.id}
-                    maxTilt={22}
-                    perspective={800}
-                    className="h-full"
+                    className={cn(
+                      'group relative flex flex-col justify-between p-0.5 rounded-lg h-full select-none cursor-pointer',
+                      'bg-textured border border-solid border-gray-300 dark:border-white/20',
+                      'hover-card-border'
+                    )}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => setActiveCert(cert)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        setActiveCert(cert);
+                      }
+                    }}
                   >
-                    <TiltContent
-                      className={cn(
-                        'group relative flex flex-col justify-between p-0.5 rounded-lg  h-full select-none cursor-pointer',
-                        'bg-textured border border-solid border-gray-300 dark:border-white/20',
-                        'hover-card-border'
-                      )}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => setActiveCert(cert)}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter' || event.key === ' ') {
-                          event.preventDefault();
-                          setActiveCert(cert);
-                        }
-                      }}
-                    >
-                      <div className="flex-1 flex flex-col justify-between p-2 rounded-md border border-dashed border-base-content/20 dark:border-white/20">
-                        {/* Top Row: Icon (left) + Year (right) */}
-                        <div className="flex justify-between items-start w-full mb-3">
-                          <div className="flex items-center justify-center size-8 md:size-9 rounded-md bg-textured border border-solid border-gray-300 dark:border-white/20 p-1 group-hover:shadow-sm transition-shadow grayscale">
-                            {CertIconComp ? (
-                              <CertIconComp />
-                            ) : (
-                              <CertIcon size={20} />
-                            )}
-                          </div>
-                          {year && (
-                            <span className="text-[7px] md:text-[8px] px-1 py-0.5 rounded bg-base-content/10 text-base-content font-medium grayscale whitespace-nowrap shrink-0">
-                              {year}
-                            </span>
+                    <div className="flex-1 flex flex-col justify-between p-2 rounded-md border border-dashed border-base-content/20 dark:border-white/20">
+                      {/* Top Row: Icon (left) + Year (right) */}
+                      <div className="flex justify-between items-start w-full mb-3">
+                        <div className="flex items-center justify-center size-8 md:size-9 rounded-md bg-textured border border-solid border-gray-300 dark:border-white/20 p-1 group-hover:shadow-sm transition-shadow grayscale">
+                          {CertIconComp ? (
+                            <CertIconComp />
+                          ) : (
+                            <CertIcon size={20} />
                           )}
                         </div>
-
-                        <div>
-                          {/* Organization Title */}
-                          <p className="text-[8px] md:text-[10px] font-medium text-base-content/60 line-clamp-1 mb-1">
-                            {cert.org}
-                          </p>
-
-                          {/* Certificate Name */}
-                          <h4 className="text-[10px] md:text-xs font-semibold text-base-content line-clamp-2 leading-snug">
-                            {cert.title}
-                          </h4>
-                        </div>
+                        {year && (
+                          <span className="text-[7px] md:text-[8px] px-1 py-0.5 rounded bg-base-content/10 text-base-content font-medium grayscale whitespace-nowrap shrink-0">
+                            {year}
+                          </span>
+                        )}
                       </div>
-                    </TiltContent>
-                  </Tilt>
+
+                      <div>
+                        {/* Organization Title */}
+                        <p className="text-[8px] md:text-[10px] font-medium text-base-content/60 line-clamp-1 mb-1">
+                          {cert.org}
+                        </p>
+
+                        {/* Certificate Name */}
+                        <h4 className="text-[10px] md:text-xs font-semibold text-base-content line-clamp-2 leading-snug">
+                          {cert.title}
+                        </h4>
+                      </div>
+                    </div>
+                  </div>
                 );
               })}
             </div>
