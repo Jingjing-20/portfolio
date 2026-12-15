@@ -21,13 +21,13 @@ export default function Socials() {
       {/* Single Category Social Badges */}
       <div>
         <div className="mb-2">
-          <h3 className="text-[10px] md:text-xs text-base-content">
-            Profiles & Accounts :
+          <h3 className="text-[10px] md:text-xs p-1 rounded-sm text-white dark:text-black bg-black dark:bg-white inline-flex">
+            Profiles & Accounts:
           </h3>
         </div>
 
         <div className="space-y-2">
-          <p className="text-[8px] md:text-[10px] text-base-content/50">
+          <p className="text-[10px] md:text-xs text-base-content/60">
             Software repositories, professional network, and personal channels
           </p>
 

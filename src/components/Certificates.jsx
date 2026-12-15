@@ -33,13 +33,10 @@ export default function Certificates() {
       <div className="space-y-6 md:space-y-8">
         {CERTIFICATE_CATEGORIES.map((category) => (
           <article key={category.category}>
-            <div className="mb-2">
-              <h3 className="text-[10px] md:text-xs text-base-content">
-                {category.category} :
+            <div className="mb-3">
+              <h3 className="text-[10px] md:text-xs p-1 rounded-sm text-white dark:text-black bg-black dark:bg-white inline-flex">
+                {category.category}:
               </h3>
-              <p className="text-[8px] md:text-[10px] text-base-content/50">
-                {category.description}
-              </p>
             </div>
 
             {/* Certificate Grid Layout */}
@@ -76,7 +73,7 @@ export default function Certificates() {
                           )}
                         </div>
                         {year && (
-                          <span className="text-[7px] md:text-[8px] px-1 py-0.5 rounded bg-base-content/10 text-base-content font-medium grayscale whitespace-nowrap shrink-0">
+                          <span className="text-[8px] md:text-[10px] px-1 py-0.5 rounded bg-base-content/10 text-base-content font-medium grayscale whitespace-nowrap shrink-0">
                             {year}
                           </span>
                         )}
@@ -84,12 +81,12 @@ export default function Certificates() {
 
                       <div>
                         {/* Organization Title */}
-                        <p className="text-[8px] md:text-[10px] font-medium text-base-content/60 line-clamp-1 mb-1">
+                        <p className="text-[10px] md:text-xs font-medium text-base-content/60 line-clamp-1 mb-1">
                           {cert.org}
                         </p>
 
                         {/* Certificate Name */}
-                        <h4 className="text-[10px] md:text-xs font-semibold text-base-content line-clamp-2 leading-snug">
+                        <h4 className="text-xs md:text-sm font-semibold text-base-content line-clamp-2 leading-snug">
                           {cert.title}
                         </h4>
                       </div>

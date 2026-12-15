@@ -73,7 +73,7 @@ function ExperienceItem({ experience, onOpenSkills }) {
             {roleData.role}
           </h4>
 
-          <TimelineDate className="text-[8px] md:text-[10px] text-base-content/60">
+          <TimelineDate className="text-[10px] md:text-xs text-base-content/60">
             {roleData.dateRange}
 
             {roleData.durationMonths &&
@@ -146,30 +146,30 @@ function ExperienceItem({ experience, onOpenSkills }) {
       </TimelineHeader>
 
       <TimelineContent>
-        <div className="space-y-2">
+        <div className="space-y-3">
           <div>
-            <h3 className="text-[10px] md:text-xs text-base-content font-bold">
-              {experience.company}
-            </h3>
+          <h3 className="text-sm md:text-md text-base-content font-bold overflow-hidden nowrap">
+            {experience.company}
+          </h3>
 
-            {(experience.employmentType || experience.durationMonths) && (
-              <p className="text-[8px] md:text-[10px] text-base-content/60">
-                {experience.employmentType}
+          {(experience.employmentType || experience.durationMonths) && (
+            <p className="text-[10px] md:text-xs text-base-content/60">
+              {experience.employmentType}
 
-                {experience.employmentType && experience.durationMonths && (
-                  <span className="mx-1 text-base-content">·</span>
-                )}
+              {experience.employmentType && experience.durationMonths && (
+                <span className="mx-1 text-base-content">·</span>
+              )}
 
-                {experience.durationMonths}
-              </p>
-            )}
+              {experience.durationMonths}
+            </p>
+          )}
 
-            {(experience.location || experience.workMode) && (
-              <p className="text-[8px] md:text-[10px] text-base-content/60">
-                {experience.location}
-              </p>
-            )}
-          </div>
+          {(experience.location || experience.workMode) && (
+            <p className="text-[10px] md:text-xs text-base-content/60">
+              {experience.location}
+            </p>
+          )}
+        </div>
 
           {/* Render multiple roles if available */}
           {hasMultipleRoles ? (

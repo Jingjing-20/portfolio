@@ -103,20 +103,20 @@ export default function Journal() {
             <div className="p-3 md:p-3.5 flex flex-col flex-1 justify-between">
               <div>
                 {/* Title */}
-                <h3 className="text-[10px] md:text-xs font-bold text-base-content leading-snug line-clamp-2 mb-1 group-hover:underline underline-offset-2">
+                <h3 className="text-xs md:text-sm font-bold text-base-content leading-snug line-clamp-2 mb-1 group-hover:underline underline-offset-2">
                   {post.title}
                 </h3>
 
                 {/* Subtitle / Excerpt */}
                 {post.subtitle && (
-                  <p className="text-[8px] md:text-[10px] text-base-content/60 leading-relaxed line-clamp-2 mb-2">
+                  <p className="text-[10px] md:text-xs text-base-content/60 leading-relaxed line-clamp-2 mb-2">
                     {post.subtitle}
                   </p>
                 )}
               </div>
 
               {/* Metadata Footer: Date · Read Time · — */}
-              <div className="flex items-center gap-1.5 text-[7px] md:text-[8px] text-base-content/50 font-mono mt-auto">
+              <div className="flex items-center gap-1.5 text-[10px] md:text-xs text-base-content/50 font-mono mt-auto">
                 <span>{post.date}</span>
                 <span>·</span>
                 <span>{post.readTime}</span>

@@ -52,19 +52,6 @@ const POWERED_BY_STACK = [
 ];
 
 const SWAP_WORDS = ['Design', 'Develop', 'Deploy'];
-
-// Shared by both lines so they always match. The size scales with the width of the
-// wrapper (cqw), so each line stays on a single row from small phones up to desktop.
-// To make the text bigger or smaller, change the 5.4cqw value; the last number is the cap.
-const HEADLINE =
-  'tracking-tight font-bold leading-[1.15] whitespace-nowrap text-[length:clamp(0.875rem,5.4cqw,4.5rem)]';
-
-// The navbar is rendered straight into document.body. If it were rendered inside the page,
-// any padded or transformed ancestor (for example the page-transition wrapper) would turn
-// `position: fixed` into "fixed relative to that ancestor", which makes the bar look like
-// it is floating with a gap around it. Rendering it at the body level always pins it to
-// the real top of the screen.
-// Tip: later, move this component to your layout so it stays mounted across page changes.
 function Navbar({ onNavigate }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
 
@@ -139,28 +126,28 @@ export default function Home() {
         aria-label="Portfolio Home"
         className="min-h-[calc(100vh-5rem)] flex flex-col justify-between items-center pt-16 md:pt-20 pb-4 md:pb-6"
       >
-        <div className="w-full max-w-5xl mx-auto space-y-8 md:space-y-10 px-2 sm:px-4 my-auto flex-1 flex flex-col justify-center">
+        <div className="w-full max-w-6xl mx-auto space-y-8 md:space-y-10 px-2 sm:px-4 my-auto flex-1 flex flex-col justify-center">
           <div className="text-center space-y-5 md:space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="space-y-4 md:space-y-5 mx-auto"
+              className="space-y-3 md:space-y-6 mx-auto"
             >
-              <div className="w-full [container-type:inline-size] space-y-1.5 md:space-y-2">
-                <h1 className={`${HEADLINE} text-base-content`}>
+              <div className="font-extrabold text-lg sm:text-xl md:text-6xl w-full">
+                <h1 className="">
                   <span>Software development,</span>{' '}
                   <span className="inline-flex min-w-[7ch] items-center justify-center rounded-md bg-base-content px-2 py-0.5 text-base-100">
                     <SwappingText text={SWAP_WORDS} duration={2200} stagger={0.04} />
                   </span>
                 </h1>
 
-                <p className={`${HEADLINE} text-base-content/75`}>
+                <p className="text-base-content/75">
                   Engineer driven by innovation.
                 </p>
               </div>
 
-              <p className="text-[10px] md:text-xs text-base-content/70 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-xs md:text-sm text-base-content/70 max-w-2xl mx-auto leading-relaxed">
                 2+ years of experience in software development, complemented by customer and technical support experience and a foundation in computer networking.
               </p>
             </motion.div>

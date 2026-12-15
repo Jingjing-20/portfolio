@@ -14,12 +14,9 @@ export default function TechStack() {
   const renderStackCategory = (stackCategory) => (
     <div key={stackCategory.category}>
       <div className="mb-2">
-        <h3 className="text-[10px] md:text-xs text-base-content">
-          {stackCategory.category} :
+        <h3 className="text-[10px] md:text-xs p-1 rounded-sm text-white dark:text-black bg-black dark:bg-white inline-flex">
+          {stackCategory.category}:
         </h3>
-        <p className="text-[8px] md:text-[10px] text-base-content/50">
-          {stackCategory.description}
-        </p>
       </div>
 
       <div className="space-y-2">

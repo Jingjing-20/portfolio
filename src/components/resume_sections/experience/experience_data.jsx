@@ -59,7 +59,7 @@ export const EXPERIENCES = [
     location: 'Bacolod, Negros Occidental, Philippines',
     workMode: 'On-site',
     role: 'Advisor II, Customer Service',
-    dateRange: 'Oct 2026 – Present',
+    dateRange: 'Oct 2026 – Present · 2 mos',
     description: 'Deliver technical support and customer assistance for Mediacom telecommunications services, encompassing troubleshooting of internet connectivity, cable television, and phone service issues. Resolve technical problems efficiently while ensuring optimal customer satisfaction and service quality.',
     skills: [
       'Technical Support',
@@ -84,7 +84,7 @@ export const EXPERIENCES = [
     location: 'Bacolod, Negros Occidental, Philippines',
     workMode: 'Remote',
     role: 'Software Developer',
-    dateRange: 'Jul 2026 – Present · 3 mos',
+    dateRange: 'Jul 2026 – Present · 5 mos',
     description: 'Develop and deliver custom web solutions for clients primarily within the regional market, including web applications, responsive websites, and interactive digital experiences. Leverage modern technologies to build scalable, user-focused solutions while managing client relationships and project timelines.',
     skills: [
       'Software Development',

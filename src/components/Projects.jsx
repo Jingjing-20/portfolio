@@ -148,13 +148,13 @@ export default function Projects() {
       {/* Bottom Content Area: Name & Category only */}
       <div className="p-2.5 md:p-3 flex flex-col flex-1 justify-between gap-1">
         <div className="flex items-start justify-between gap-1.5">
-          <h4 className="text-[10px] md:text-xs font-bold text-base-content group-hover:underline underline-offset-2 leading-snug truncate">
+          <h4 className="text-xs md:text-sm font-bold text-base-content group-hover:underline underline-offset-2 leading-snug truncate">
             {name}
           </h4>
           <ArrowTopRightIcon size={12} className="shrink-0 text-base-content/40 group-hover:text-base-content transition-colors mt-0.5" />
         </div>
         {category && (
-          <span className="text-[7px] md:text-[8px] font-mono uppercase tracking-wider text-base-content/60">
+          <span className="text-[10px] md:text-xs font-mono uppercase tracking-wider text-base-content/60">
             {category}
           </span>
         )}
@@ -199,16 +199,16 @@ export default function Projects() {
         {/* Content (title, type, description) & Arrow */}
         <div className="flex-1 min-w-0 flex items-center justify-between gap-2 md:gap-3">
           <div className="flex-1 min-w-0 space-y-0.5">
-            <h3 className="text-[10px] md:text-xs font-bold text-base-content group-hover:underline underline-offset-2">
+            <h3 className="text-xs md:text-sm font-bold text-base-content group-hover:underline underline-offset-2">
               {title}
             </h3>
             {type && (
-              <p className="text-[8px] md:text-[10px] font-medium text-base-content/70">
+              <p className="text-[10px] md:text-xs font-medium text-base-content/70">
                 {type}
               </p>
             )}
             {description && (
-              <p className="text-[8px] md:text-[10px] text-base-content/50 line-clamp-2 leading-relaxed">
+              <p className="text-[10px] md:text-xs text-base-content/50 line-clamp-2 leading-relaxed">
                 {description}
               </p>
             )}
@@ -233,8 +233,8 @@ export default function Projects() {
             <article key={category}>
               {/* Category title */}
               <div className="mb-2">
-                <h3 className="text-[10px] md:text-xs text-base-content">
-                  {category} :
+                <h3 className="text-[10px] md:text-xs p-1 rounded-sm text-white dark:text-black bg-black dark:bg-white inline-flex">
+                  {category}:
                 </h3>
               </div>
 

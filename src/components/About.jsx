@@ -10,8 +10,6 @@ const roleBadgeClasses = cn(
   'transition-all duration-300'
 );
 
-const dividerClasses = 'my-3 md:my-4';
-
 const ROLES = [
   'Software Developer',
   'Web Developer',
@@ -43,7 +41,7 @@ export default function About() {
     <section
       id="about"
       aria-label="About me"
-      className="scroll-mt-24"
+      className="scroll-mt-24 space-y-6"
     >
       {/* Header */}
       <header className="pt-15 mb-6">
@@ -64,7 +62,7 @@ export default function About() {
               <img
                 src={profileImage}
                 alt="Gian Carlo N. Ulep"
-                className="rounded-md w-30 h-30 md:w-35 md:h-35 object-cover object-top pointer-events-none"
+                className="rounded-md w-45 h-45 md:w-35 md:h-35 object-cover object-top pointer-events-none"
               />
             </div>
           </div>
@@ -74,26 +72,24 @@ export default function About() {
         <div className="flex-1 w-full space-y-3 md:space-y-4">
           {/* Name */}
           <div className="w-full text-center sm:text-left space-y-2">
-            <h3 className="font-extrabold text-base-content text-2xl md:text-5xl">
+            <h3 className="font-extrabold text-base-content text-3xl md:text-5xl">
               Gian Carlo N. Ulep
             </h3>
-            <p className="text-[10px] md:text-xs text-base-content/60">
+            <p className="text-xs md:text-sm text-base-content/60">
               Based in Negros Occidental, Philippines
             </p>
-            <p className="text-[10px] md:text-xs text-base-content">
-              2+ years of project-based experience in software and web development, including systems for government offices and a state university. Brings customer/technical support experience and a solid foundation in computer networking through academic coursework and hands-on projects.
+            <p className="text-xs md:text-sm text-base-content">
+              2+ years of experience in software development, complemented by customer and technical support experience and a foundation in computer networking.
             </p>
           </div>
         </div>
       </div>
 
-      <hr className={dividerClasses} />
-
       {/* Open for Junior/Entry-Level Roles */}
       <div className="space-y-3">
         <div className="space-y-1">
-          <h3 className="text-[10px] md:text-xs text-base-content">
-            Open for Junior/Entry-Level Roles :
+          <h3 className="text-[10px] md:text-xs p-1 rounded-sm text-white dark:text-black bg-black dark:bg-white inline-flex">
+            Open for Junior/Entry-Level Roles:
           </h3>
 
         </div>
@@ -106,19 +102,17 @@ export default function About() {
         </div>
       </div>
 
-      <hr className={dividerClasses} />
-
       {/* Education */}
       <div className="space-y-3">
         <div className="space-y-1">
-          <h3 className="text-[10px] md:text-xs text-base-content">
-            Education :
+          <h3 className="text-[10px] md:text-xs p-1 rounded-sm text-white dark:text-black bg-black dark:bg-white inline-flex">
+            Education:
           </h3>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between">
           <div className="space-y-0.5">
-            <h4 className="text-xs md:text-sm text-base-content font-bold">
+            <h4 className="text-xs md:text-sm text-base-content">
               Bachelor of Science in Information Technology
             </h4>
             <p className="text-[10px] md:text-xs text-base-content/60">
@@ -126,72 +120,68 @@ export default function About() {
             </p>
           </div>
           <div className="flex flex-col sm:items-end mt-1 sm:mt-0">
-            <span className="text-[8px] md:text-[10px] text-base-content/80">
+            <span className="text-xs md:text-sm text-base-content/80">
               2022 – 2026
             </span>
-            <span className="text-[8px] md:text-[10px] text-base-content/60">
+            <span className="text-xs md:text-sm text-base-content/60">
               Negros Occidental, Philippines
             </span>
           </div>
         </div>
       </div>
 
-      <hr className={dividerClasses} />
-
       {/* Work Preferences */}
       <div className="space-y-3">
         <div className="space-y-1">
-          <h3 className="text-[10px] md:text-xs text-base-content">
-            Work Preferences :
+          <h3 className="text-[10px] md:text-xs p-1 rounded-sm text-white dark:text-black bg-black dark:bg-white inline-flex">
+            Work Preferences:
           </h3>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <p className="text-[8px] md:text-[10px] text-base-content/60 font-medium">
+            <p className="text-[10px] md:text-xs text-base-content/60 font-medium">
               Languages
             </p>
-            <p className="text-[10px] md:text-xs text-base-content">
+            <p className="text-xs md:text-sm text-base-content">
               English · Filipino / Tagalog
             </p>
           </div>
 
           <div className="space-y-1">
-            <p className="text-[8px] md:text-[10px] text-base-content/60 font-medium">
+            <p className="text-[10px] md:text-xs text-base-content/60 font-medium">
               Availability
             </p>
-            <p className="text-[10px] md:text-xs text-base-content">
+            <p className="text-xs md:text-sm text-base-content">
               Full-time · Part-time · Contract
             </p>
           </div>
 
           <div className="space-y-1">
-            <p className="text-[8px] md:text-[10px] text-base-content/60 font-medium">
+            <p className="text-[10px] md:text-xs text-base-content/60 font-medium">
               Work Setup
             </p>
-            <p className="text-[10px] md:text-xs text-base-content">
+            <p className="text-xs md:text-sm text-base-content">
               On-site · Remote · Hybrid
             </p>
           </div>
 
           <div className="space-y-1">
-            <p className="text-[8px] md:text-[10px] text-base-content/60 font-medium">
+            <p className="text-[10px] md:text-xs text-base-content/60 font-medium">
               Work Hours
             </p>
-            <p className="text-[10px] md:text-xs text-base-content">
+            <p className="text-xs md:text-sm text-base-content">
               Day Shift · Night Shift · Flexible
             </p>
           </div>
         </div>
       </div>
 
-      <hr className={dividerClasses} />
-
       {/* Highlights */}
       <div className="space-y-3">
         <div className="space-y-1">
-          <h3 className="text-[10px] md:text-xs text-base-content">
-            Highlights :
+          <h3 className="text-[10px] md:text-xs p-1 rounded-sm text-white dark:text-black bg-black dark:bg-white inline-flex">
+            Highlights:
           </h3>
         </div>
 
@@ -202,7 +192,7 @@ export default function About() {
               className="flex items-start gap-3 p-1 rounded-md"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-base-content/80 shrink-0 mt-1.5" />
-              <p className="text-[10px] md:text-xs text-base-content leading-relaxed">
+              <p className="text-xs md:text-sm text-base-content leading-relaxed">
                 {highlight}
               </p>
             </div>
