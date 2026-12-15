@@ -110,7 +110,7 @@ export const EXPERIENCES = [
     workMode: 'On-site',
     role: 'Software Developer / IT Operations Support Intern',
     dateRange: 'Feb 2026 – May 2026 · 4 mos',
-    description: 'Enhanced, deployed, and maintained a lot allocation and property monitoring system used by government office personnel. Performed database schema revisions, data migration, system deployment, and server management while supporting interactive property mapping, document management, Excel reporting, real-time dashboards, and role-based access control. Used GIS software to plot property boundaries, export them as GeoJSON, and upload the files into the system for map visualization. Provided technical support for access issues, data discrepancies, system errors, and hardware problems, while documenting recurring issues and resolutions for ongoing system maintenance.',
+    description: 'Developed, deployed, and maintained a lot allocation and property monitoring system for government personnel. Handled database schema updates, data migration, and system deployment, supporting features such as interactive property mapping, document management, Excel reporting, dashboards, and role-based access control. Prepared GIS property boundaries using GeoJSON for map visualization and provided technical support for system errors, access issues, server operations, and hardware concerns.',
     skills: [
       'Software Development',
       'PHP & MySQL',
