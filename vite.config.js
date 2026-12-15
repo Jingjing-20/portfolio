@@ -15,8 +15,11 @@ export default defineConfig({
       "@animate-ui/react/primitives/base-ui/select": fileURLToPath(
         new URL("./src/components/animate-ui/primitives/base-ui/select.jsx", import.meta.url)
       ),
-      "@animate-ui/react/primitives/base-ui/tabs": fileURLToPath(
-        new URL("./src/components/animate-ui/primitives/base-ui/tabs.jsx", import.meta.url)
+      "@animate-ui/react/primitives/base-ui/checkbox": fileURLToPath(
+        new URL("./src/components/animate-ui/primitives/base-ui/checkbox.jsx", import.meta.url)
+      ),
+      "@animate-ui/react/primitives/react-aria": fileURLToPath(
+        new URL("./src/components/animate-ui/primitives/base-ui/checkbox.jsx", import.meta.url)
       ),
       "@animate-ui/react/primitives/buttons/ripple": fileURLToPath(
         new URL("./src/components/animate-ui/primitives/buttons/ripple.jsx", import.meta.url)

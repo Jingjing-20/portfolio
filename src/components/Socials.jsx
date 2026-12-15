@@ -26,10 +26,7 @@ export default function Socials() {
           </h3>
         </div>
 
-        <div className="space-y-2">
-          <p className="text-[10px] md:text-xs text-base-content/60">
-            Software repositories, professional network, and personal channels
-          </p>
+        <div className="space-y-3">
 
           <div className="flex flex-wrap items-center gap-2">
             {contacts.map((contact) => (
